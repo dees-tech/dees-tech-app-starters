@@ -1,0 +1,38 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "fullstack-web-app",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-12-09",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api", "/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "fullstack-local",
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "env": {
+    "production": {
+      "name": "fullstack-web-app-production",
+      "workers_dev": true,
+      "preview_urls": false,
+      "observability": {
+        "enabled": true,
+        "traces": { "enabled": true }
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "replace-with-approved-database-name",
+          "database_id": "00000000-0000-0000-0000-000000000000"
+        }
+      ]
+    }
+  }
+}

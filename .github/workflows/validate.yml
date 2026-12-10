@@ -1,0 +1,42 @@
+name: Validate starters
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate ${{ matrix.starter }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        starter: [standalone-web-app, fullstack-web-app]
+    defaults:
+      run:
+        working-directory: starters/${{ matrix.starter }}
+    env:
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: starters/${{ matrix.starter }}/.nvmrc
+          cache: npm
+          cache-dependency-path: starters/${{ matrix.starter }}/package-lock.json
+      - run: npm ci
+      - name: Validate repeatable local D1 migration
+        if: matrix.starter == 'fullstack-web-app'
+        run: |
+          npm run db:migrate:local
+          npm run db:migrate:local
+      - run: npm test
+      - run: npm run build
+      - name: Verify Wrangler packaging
+        run: npm exec -- wrangler deploy --dry-run
