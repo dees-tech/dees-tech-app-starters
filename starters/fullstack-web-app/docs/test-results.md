@@ -15,3 +15,7 @@ Validated the C-G2 implementation on macOS arm64 with Node 24.23.0, npm 11.20.0,
 ## Record future changes
 
 Record the revision, environment, commands, observations and outstanding checks. Use synthetic data in all demonstration evidence.
+
+## DS-001 Phase 4.2 local review
+
+Base `dafe602` plus the local neutral foundations update. Node 24.24.0, isolated offline lockfile install, local D1 migrations, 4 tests passed and build passed. Chromium checked the skip link and widths of 320, 360 and 1280 CSS pixels. Loaded the database-ready message from local D1. Only synthetic data was used. Physical-device, screen-reader and hosted checks remain pending.

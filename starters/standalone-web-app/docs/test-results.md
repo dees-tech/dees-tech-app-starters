@@ -13,3 +13,7 @@ Validated the standalone starter in the C-G1 implementation commit on macOS arm6
 ## Record future changes
 
 Record the date, tested revision, commands, browser or runtime, observed behavior and remaining checks. Use synthetic data and link evidence where useful.
+
+## DS-001 Phase 4.2 local review
+
+Base `dafe602` plus the local neutral foundations update. Node 24.24.0, isolated offline lockfile install, 2 tests passed and build passed. Chromium checked the skip link and widths of 320, 360 and 1280 CSS pixels. Loaded the independent shell and navigated to main by keyboard. Only synthetic data was used. Physical-device, screen-reader and hosted checks remain pending.
